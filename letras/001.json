@@ -1,0 +1,32 @@
+{
+  "id": "001",
+  "titulo": "Sombra na Madrugada",
+  "categoria": "Trap",
+  "subgenero": "Dark Trap",
+  "estilo": [
+    "Dark Trap",
+    "Melódico"
+  ],
+  "clima": [
+    "Sombrio",
+    "Intenso",
+    "Noturno"
+  ],
+  "tags": [
+    "noite",
+    "reflexão",
+    "rua"
+  ],
+  "destaque": true,
+  "data_criacao": "2026-11-28",
+  "descricao": "Faixa introspectiva sobre caminhar sozinho pela cidade de madrugada.",
+  "bpm": 140,
+  "tom": "F#m",
+  "links": {
+    "youtube": "https://www.youtube.com",
+    "instagram": "https://www.instagram.com",
+    "tiktok": "https://www.tiktok.com"
+  },
+  "letra": "[Intro]\n\nLuz laranja no asfalto molhado\nO grave bate e o silêncio cala o lado\n\n[Verso 1]\n\nEscrevo linhas onde ninguém vê\nCada batida guarda um porquê\nOlho atento no topo da coroa\nNenhuma rima aqui sai à toa\n\n[Refrão]\n\nHypnoKilla na frequência do som\nEntre a sombra e o neon, eu mantenho o tom",
+  "observacoes": "Grave pesado no refrão; entrada de voz seca no verso 1."
+}
