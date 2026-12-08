@@ -1,0 +1,8 @@
+{
+  "biblioteca": "HypnoKilla",
+  "versao": 1,
+  "letras": [
+    { "arquivo": "letras/001.json" },
+    { "arquivo": "letras/002.json" }
+  ]
+}
