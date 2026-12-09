@@ -1,0 +1,20 @@
+{
+  "musicas": [
+    {
+      "titulo": "Instrumental 001",
+      "audio": "assets/beats/001.mp3",
+      "capa": "../assets/001.png",
+      "produtor": "",
+      "linkBeat": "",
+      "licenca": "FREE"
+    },
+    {
+      "titulo": "Instrumental 002",
+      "audio": "assets/beats/002.wav",
+      "capa": "../assets/001.png",
+      "produtor": "",
+      "linkBeat": "",
+      "licenca": "Não pode monetizar"
+    }
+  ]
+}

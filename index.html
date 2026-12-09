@@ -218,6 +218,67 @@
       flex-shrink: 0;
     }
 
+    .sidebar-site-nav {
+      display: grid;
+      gap: 0.25rem;
+      padding: 0.85rem 1rem;
+      border-bottom: 2px solid var(--border-black);
+    }
+
+    .sidebar-site-nav-title {
+      padding: 0.1rem 0.35rem 0.35rem;
+      color: #555;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .language-toggle {
+      justify-self: end;
+      min-width: 56px;
+      min-height: 36px;
+      padding: 0.35rem 0.65rem;
+      border: 2px solid var(--ink-black);
+      border-radius: var(--radius-sm);
+      background: var(--bg-orange);
+      color: var(--surface-white);
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .language-toggle:hover,
+    .language-toggle:focus-visible { background: var(--ink-black); color: var(--surface-white); }
+
+    .language-prompt[hidden] { display: none; }
+    .language-prompt { position: fixed; inset: 0; z-index: 150; display: grid; place-items: center; padding: 1rem; background: rgba(0,0,0,.72); }
+    .language-prompt-card { width: min(100%, 420px); padding: clamp(1.25rem, 5vw, 2rem); color: var(--ink-black); background: var(--surface-white); border: 3px solid var(--ink-black); border-radius: var(--radius-md); box-shadow: 7px 7px 0 var(--bg-orange); }
+    .language-prompt-card h2 { margin: 0 0 .65rem; font: 900 1.6rem/1.05 var(--font-display); text-transform: uppercase; }
+    .language-prompt-card p { margin: 0 0 1.25rem; line-height: 1.5; }
+    .language-prompt-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+    .language-prompt-actions button { min-height: 46px; padding: .65rem .9rem; border: 2px solid var(--ink-black); border-radius: var(--radius-sm); font-weight: 900; cursor: pointer; }
+    #languagePromptAccept { color: var(--surface-white); background: var(--ink-black); }
+    #languagePromptKeep { color: var(--ink-black); background: var(--bg-orange); }
+
+    .sidebar-site-nav a {
+      display: flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0.5rem 0.65rem;
+      border-radius: var(--radius-sm);
+      color: var(--ink-black);
+      font-size: 0.86rem;
+      font-weight: 800;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .sidebar-site-nav a:hover,
+    .sidebar-site-nav a:focus-visible {
+      background: var(--ink-black);
+      color: var(--surface-white);
+    }
+
     .brand-meta-row {
       display: flex;
       align-items: center;
@@ -382,14 +443,14 @@
     }
 
     .category-btn.is-active {
-      background-color: var(--ink-black);
+      background-color: var(--bg-orange);
       color: var(--surface-white);
       border-color: var(--ink-black);
-      box-shadow: 3px 3px 0 var(--bg-orange);
+      box-shadow: 3px 3px 0 var(--ink-black);
     }
 
     .category-btn.is-active .filter-count {
-      background-color: var(--bg-orange);
+      background-color: var(--ink-black);
       color: var(--surface-white);
     }
 
@@ -507,6 +568,12 @@
       filter: invert(1);
     }
 
+    @media (max-width: 767px) {
+      .mobile-topbar { justify-content: center; }
+      .mobile-topbar > a { margin-inline: auto; }
+      .mobile-brand-svg { width: clamp(120px, 38vw, 180px); }
+    }
+
     .mobile-topbar-actions {
       display: flex;
       align-items: center;
@@ -517,7 +584,8 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      padding: 0.52rem 0.85rem;
+      min-height: 44px;
+      padding: 0.52rem 0.8rem;
       background-color: var(--bg-orange);
       color: var(--surface-white);
       border: 2px solid var(--surface-white);
@@ -526,6 +594,20 @@
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.04em;
+    }
+
+    .mobile-menu-icon {
+      display: grid;
+      gap: 4px;
+      width: 18px;
+    }
+
+    .mobile-menu-icon span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background: currentColor;
+      border-radius: 2px;
     }
 
     .active-filters-dot {
@@ -545,12 +627,29 @@
         display: flex;
       }
 
+      .btn-open-sidebar {
+        position: fixed;
+        top: calc(1rem + env(safe-area-inset-top, 0px));
+        right: calc(1rem + env(safe-area-inset-right, 0px));
+        z-index: 60;
+        box-shadow: 3px 3px 0 var(--ink-black);
+      }
+
+      body.sidebar-mobile-open .btn-open-sidebar { visibility: hidden; }
+
       .sidebar {
         position: fixed;
         top: 0;
         left: 0;
+        width: min(86vw, var(--sidebar-width));
+        max-width: calc(100vw - 1rem);
+        height: 100vh;
+        height: 100dvh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
         transform: translateX(-100%);
         z-index: 50;
+        box-shadow: 6px 0 24px rgba(0, 0, 0, 0.28);
       }
 
       .sidebar.is-open {
@@ -640,6 +739,8 @@
       margin-bottom: 1rem;
     }
 
+    .hero-message { max-width: 760px; margin: 0 0 1rem; color: var(--ink-black); font-family: var(--font-display); font-size: clamp(1.2rem, 2.6vw, 1.8rem); line-height: 1.05; text-transform: uppercase; }
+
     .hero-subtitle-row {
       display: flex;
       align-items: center;
@@ -673,6 +774,10 @@
     .search-section {
       margin-bottom: 1.5rem;
     }
+
+    .library-intro { margin: .25rem 0 1.25rem; }
+    .library-intro h2 { margin: 0 0 .4rem; font: 900 clamp(1.7rem, 3.5vw, 2.5rem)/.98 var(--font-display); text-transform: uppercase; }
+    .library-intro p { max-width: 850px; margin: 0; color: #222; font-size: clamp(.95rem, 1.5vw, 1.05rem); font-weight: 650; line-height: 1.55; }
 
     .search-wrapper {
       position: relative;
@@ -819,6 +924,47 @@
       background: #000;
     }
 
+    .beats-section { margin: 1.5rem 0 2rem; padding: clamp(1rem, 3vw, 1.5rem); color: var(--surface-white); background: var(--ink-black); border: 3px solid var(--ink-black); border-radius: var(--radius-md); box-shadow: 5px 5px 0 var(--bg-orange); }
+    .beats-section-heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; margin-bottom: .5rem; }
+    .beats-section-title { font: 900 clamp(1.35rem, 3vw, 1.8rem)/1 var(--font-display); text-transform: uppercase; }
+    .beats-loaded-content[hidden], .beats-empty-state[hidden] { display: none; }
+    .beats-empty-state { margin: .8rem 0 0; padding: .75rem 0 0; color: rgba(255,255,255,.84); border-top: 1px solid rgba(255,255,255,.18); font-size: .92rem; }
+    .beats-section-copy { max-width: 760px; margin: 0 0 1rem; color: rgba(255,255,255,.84); font-size: .92rem; line-height: 1.55; }
+    .beats-track-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: .7rem; }
+    .beats-track-item { min-width: 0; padding: .55rem; background: var(--surface-white); border: 2px solid var(--bg-orange); border-radius: var(--radius-sm); }
+    .beats-track-item.has-cover { display: grid; grid-template-columns: 68px minmax(0, 1fr); column-gap: .6rem; align-items: center; }
+    .beats-track-cover, .beats-player-cover { display: block; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--radius-sm); background: var(--surface-light); }
+    .beats-track-cover { width: 68px; height: 68px; margin: 0; grid-column: 1; grid-row: 1 / span 2; }
+    .beats-player-cover { width: 56px; height: 56px; flex: 0 0 56px; margin: 0 .65rem .55rem 0; }
+    .beats-track-button { width: 100%; min-width: 0; min-height: 52px; display: flex; align-items: center; gap: .7rem; padding: .35rem; color: var(--ink-black); background: transparent; border: 0; border-radius: var(--radius-sm); text-align: left; font-weight: 850; cursor: pointer; transition: transform var(--transition-fast), background var(--transition-fast); }
+    .beats-track-item.has-cover .beats-track-button, .beats-track-item.has-cover .beats-track-credit { grid-column: 2; }
+    .beats-track-button:hover, .beats-track-button:focus-visible { transform: translateY(-1px); background: #fff0ec; outline: 2px solid var(--bg-orange); outline-offset: 1px; }
+    .beats-track-play { display: grid; place-items: center; flex: 0 0 34px; width: 34px; height: 34px; color: var(--surface-white); background: var(--ink-black); border-radius: 50%; }
+    .beats-track-detail { display: grid; gap: .2rem; min-width: 0; }
+    .beats-track-name { overflow-wrap: anywhere; }
+    .beats-track-meta { color: #555; font: 800 .65rem/1.2 var(--font-mono); text-transform: uppercase; }
+    .beats-track-credit { display: block; padding: .25rem .35rem .2rem; color: #555; font-size: .72rem; line-height: 1.35; overflow-wrap: anywhere; }
+    .beats-track-credit a { color: #9e1d08; font-weight: 850; text-decoration: underline; text-underline-offset: 2px; }
+    .beats-credit-note { margin: .85rem 0 0; color: rgba(255,255,255,.72); font-size: .78rem; line-height: 1.45; }
+    .beats-floating-player { position: fixed; left: 50%; bottom: calc(.75rem + env(safe-area-inset-bottom, 0px)); z-index: 90; width: min(520px, calc(100vw - 1.25rem)); padding: .75rem; color: var(--surface-white); background: var(--ink-black); border: 2px solid var(--bg-orange); border-radius: var(--radius-md); box-shadow: 0 5px 22px rgba(0,0,0,.35); transform: translateX(-50%); }
+    .beats-floating-player[hidden] { display: none; }
+    .beats-player-top { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+    .beats-player-media { display: flex; align-items: center; min-width: 0; }
+    .beats-player-media .beats-player-cover { margin-top: .4rem; }
+    .beats-player-label { color: var(--bg-orange); font: 900 .78rem/1.25 var(--font-mono); text-transform: uppercase; letter-spacing: .04em; }
+    .beats-player-close { flex: 0 0 40px; width: 40px; height: 40px; color: var(--surface-white); background: transparent; border: 1px solid rgba(255,255,255,.38); border-radius: var(--radius-sm); font-size: 1.1rem; cursor: pointer; }
+    .beats-player-close:hover, .beats-player-close:focus-visible { color: var(--ink-black); background: var(--bg-orange); }
+    .beats-player-title { margin: .3rem 0 .55rem; overflow: hidden; font-size: clamp(1rem, 1.4vw, 1.18rem); font-weight: 850; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+    .beats-player-credit { display: block; margin: -.25rem 0 .5rem; color: var(--bg-orange); font-size: .88rem; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+    .beats-player-credit[hidden] { display: none; }
+    .beats-player-controls { display: flex; align-items: center; justify-content: center; gap: .55rem; }
+    .beats-player-controls button { min-width: 48px; min-height: 48px; padding: .45rem .85rem; color: var(--ink-black); background: var(--surface-white); border: 1px solid var(--surface-white); border-radius: var(--radius-sm); font-size: 1rem; font-weight: 900; cursor: pointer; }
+    .beats-player-controls #btnToggleBeatPlayback { min-width: 120px; color: var(--ink-black); background: var(--bg-orange); border-color: var(--bg-orange); font-size: 1rem; }
+    .beats-player-controls button:hover, .beats-player-controls button:focus-visible { outline: 2px solid var(--surface-white); outline-offset: 2px; }
+    .beats-player-status { margin: .5rem 0 0; color: rgba(255,255,255,.86); font-size: .86rem; line-height: 1.45; text-align: center; }
+    .beats-audio { display: none; }
+    @media (max-width: 520px) { .beats-floating-player { bottom: calc(.5rem + env(safe-area-inset-bottom, 0px)); } }
+
     .music-references-section {
       background: var(--ink-black);
       color: var(--surface-white);
@@ -872,15 +1018,17 @@
     .social-inner, .contact-inner { max-width: 1180px; margin: 0 auto; }
     .social-heading, .contact-heading { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1; text-transform: uppercase; margin: .6rem 0 .8rem; }
     .social-intro { max-width: 760px; color: #333; line-height: 1.6; margin-bottom: 1.5rem; }
-    .social-cards { display: grid; grid-template-columns: 1fr; gap: 1rem; }
-    @media (min-width: 760px) { .social-section { padding: 5.25rem 2.5rem; } .social-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-    .social-card { min-height: 190px; padding: 1.25rem; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; background: var(--surface-light); border: 2px solid var(--ink-black); border-radius: var(--radius-md); box-shadow: 4px 4px 0 var(--ink-black); }
-    .social-card h3 { font-family: var(--font-display); font-size: 1.35rem; text-transform: uppercase; margin-bottom: .45rem; }
-    .social-card p { color: #393939; line-height: 1.5; font-size: .92rem; }
-    .social-card a { margin-top: 1rem; font-weight: 900; text-decoration: underline; text-underline-offset: 3px; }
-    .social-card a:hover { color: var(--brand-orange); }
-    .social-card--spotify { background: #e9e9e9; }
-    .social-card .spotify-soon-tag { color: var(--ink-black); font-weight: 900; }
+    .social-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+    @media (min-width: 760px) { .social-section { padding: 5.25rem 2.5rem; } .social-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; } }
+    .social-card { min-width: 0; min-height: 126px; padding: .9rem .6rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .45rem; text-align: center; color: var(--surface-white); background: var(--bg-orange); border: 2px solid var(--ink-black); border-radius: var(--radius-md); box-shadow: 3px 3px 0 var(--ink-black); text-decoration: none; transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast); }
+    .social-card:hover, .social-card:focus-visible { transform: translateY(-2px); background: var(--ink-black); box-shadow: 4px 5px 0 var(--bg-orange); outline: 2px solid var(--bg-orange); outline-offset: 2px; }
+    .social-card:active { transform: scale(.98); background: var(--ink-black); }
+    .social-card-icon { display: grid; place-items: center; color: var(--surface-white); line-height: 1; }
+    .social-card-icon svg { display: block; width: 1.45rem; height: 1.45rem; fill: currentColor; }
+    .pinterest-icon { font: 900 1.65rem/1 Georgia, serif; }
+    .social-card-username { max-width: 100%; color: var(--surface-white); font: 850 .82rem/1.3 var(--font-mono); overflow-wrap: anywhere; }
+    .social-platform-note { margin-top: 1rem; padding: 1rem 1.15rem; background: #e9e9e9; border-left: 4px solid var(--bg-orange); border-radius: var(--radius-sm); }
+    .social-platform-note p { margin: 0; color: #393939; font-size: .88rem; line-height: 1.5; }
     .contact-section { padding: 4.5rem 1.5rem; background: var(--ink-black); color: var(--surface-white); border-top: 4px solid var(--bg-orange); }
     .contact-copy { max-width: 800px; color: rgba(255,255,255,.84); line-height: 1.65; margin-bottom: 1.5rem; }
     .contact-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
@@ -890,7 +1038,7 @@
     .project-section {
       padding: 4.5rem 1.5rem;
       background: var(--bg-orange);
-      color: var(--ink-black);
+      color: var(--surface-white);
       border-top: 4px solid var(--ink-black);
     }
 
@@ -909,6 +1057,12 @@
       font-size: 1.05rem;
       font-weight: 650;
       line-height: 1.7;
+    }
+    .read-more-mobile { display: none; }
+    @media (max-width: 767px) {
+      .read-more-mobile { display: inline-flex; align-items: center; min-height: 44px; margin: -.35rem 0 1.1rem; padding: .55rem .8rem; color: var(--surface-white); background: var(--ink-black); border: 2px solid var(--ink-black); border-radius: var(--radius-sm); font-weight: 850; cursor: pointer; }
+      .project-section-copy.is-collapsed { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+      .lyric-full-text.is-collapsed { max-height: 12rem; overflow: hidden; }
     }
     .project-values {
       display: grid;
@@ -931,6 +1085,7 @@
       font-family: var(--font-mono);
       font-size: .9rem;
       text-transform: uppercase;
+      color: var(--ink-black);
       margin-bottom: .45rem;
     }
     .project-value p { line-height: 1.55; color: #333; }
@@ -1029,6 +1184,11 @@
       padding: 0.2rem 0.55rem;
       border-radius: var(--radius-sm);
     }
+
+    .lyric-card-main.has-cover { display: grid; grid-template-columns: clamp(68px, 8vw, 96px) minmax(0, 1fr); column-gap: clamp(.65rem, 1.5vw, 1rem); align-items: start; }
+    .lyric-card-cover { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; margin: 0; grid-column: 1; grid-row: 1 / span 2; border-radius: var(--radius-sm); background: var(--surface-light); }
+    .lyric-card-main.has-cover .card-header, .lyric-card-main.has-cover .card-body { grid-column: 2; min-width: 0; }
+    .lyric-modal-cover { display: block; width: 120px; height: 120px; aspect-ratio: 1 / 1; object-fit: cover; margin: 0 0 .75rem; border-radius: var(--radius-sm); background: rgba(255,255,255,.08); }
 
     .card-body {
       margin-bottom: 1.35rem;
@@ -1285,6 +1445,8 @@
       transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
     }
 
+    .playlist-cta { display: flex; width: fit-content; max-width: 100%; justify-content: center; margin: 1.25rem auto 0; text-align: center; }
+
     .btn-story-orange:hover {
       background-color: var(--surface-white);
       color: var(--ink-black);
@@ -1508,7 +1670,7 @@
     .store-cta-sub {
       font-size: 0.95rem;
       font-weight: 800;
-      color: var(--ink-black);
+      color: var(--surface-white);
       margin-top: 0.25rem;
     }
 
@@ -1583,6 +1745,16 @@
       line-height: 1.55;
       padding-top: 0.9rem;
       border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer-brand-tagline { color: rgba(255,255,255,.82); font-size: .88rem; line-height: 1.5; }
+    .footer-brand-tagline strong { color: var(--bg-orange); }
+
+    @media (max-width: 640px) {
+      .footer-top-row { flex-direction: column; align-items: center; text-align: center; }
+      .footer-logo-link { width: 100%; justify-content: center; }
+      .footer-logo-image { width: min(210px, 62vw); margin-inline: auto; }
+      .footer-links-group { justify-content: center; }
     }
 
     /* ==========================================================================
@@ -1883,6 +2055,15 @@
       white-space: nowrap;
       border: 0;
     }
+    @media (hover: hover) {
+      .project-value:hover, .beats-track-item:hover { transform: translateY(-2px); box-shadow: 5px 6px 0 var(--bg-orange); transition: transform var(--transition-fast), box-shadow var(--transition-fast); }
+      .btn-story-orange:hover, .btn-story-outline:hover, .btn-brutal:hover, .store-item-btn:hover, .language-toggle:hover { transform: translateY(-2px); }
+    }
+    :where(.btn-story-orange, .btn-story-outline, .btn-brutal, .store-item-btn, .hero-nav-pill, .language-toggle, .btn-open-sidebar, .beats-track-button, .project-value, .store-item-card, .lyric-card, .beats-track-item) { transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast); }
+    :where(.btn-story-orange, .btn-story-outline, .btn-brutal, .store-item-btn, .hero-nav-pill, .language-toggle, .btn-open-sidebar, .beats-track-button):focus-visible { outline: 3px solid var(--bg-orange); outline-offset: 3px; }
+    @media (hover: none) {
+      .btn-story-orange:active, .btn-story-outline:active, .btn-brutal:active, .store-item-btn:active, .hero-nav-pill:active, .language-toggle:active, .btn-open-sidebar:active, .beats-track-button:active, .project-value:active, .store-item-card:active, .lyric-card:active, .beats-track-item:active { transform: scale(.985); filter: brightness(.94); }
+    }
   </style>
 </head>
 <body>
@@ -1912,10 +2093,22 @@
         </div>
 
         <div class="brand-meta-row">
-          <span class="brand-subtitle">Biblioteca de Letras</span>
+          <span class="brand-subtitle">Letras</span>
           <span id="sidebarCounterBadge" class="sidebar-counter-badge">0</span>
         </div>
       </div>
+
+      <nav class="sidebar-site-nav" aria-label="Seções do site">
+        <span class="sidebar-site-nav-title">Menu</span>
+        <button id="languageToggle" class="language-toggle" type="button" aria-label="Mudar idioma para inglês">EN</button>
+        <a href="#biblioteca">Letras</a>
+        <a href="#projeto">O Projeto</a>
+        <a href="#beats">Beats FREE</a>
+        <a href="#redes">Redes sociais</a>
+        <a href="#referencias">Referências</a>
+        <a href="#loja">Store</a>
+        <a href="#contato">Fale com a gente</a>
+      </nav>
 
       <div class="sidebar-support-box">
         <button id="btnOpenSupportSidebar" type="button" class="btn-support-artist">
@@ -1956,8 +2149,9 @@
           </a>
 
           <div class="mobile-topbar-actions">
-            <button id="btnOpenSidebar" type="button" class="btn-open-sidebar" aria-controls="sidebar" aria-expanded="false">
-              <span>Categorias</span>
+            <button id="btnOpenSidebar" type="button" class="btn-open-sidebar" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menu">
+              <span class="mobile-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span>Menu</span>
               <span id="mobileFilterDot" class="active-filters-dot" aria-hidden="true"></span>
             </button>
           </div>
@@ -1968,8 +2162,9 @@
             <nav class="hero-nav-links" aria-label="Seções da página">
               <a href="#letras-conteudo" class="hero-nav-pill">Letras</a>
               <a href="#projeto" class="hero-nav-pill">O Projeto</a>
-              <a href="#historia" class="hero-nav-pill">História &amp; Encomendas</a>
-              <a href="#redes" class="hero-nav-pill">Redes</a>
+              <a href="#referencias" class="hero-nav-pill">Referências</a>
+              <a href="#beats" class="hero-nav-pill">Beats FREE</a>
+              <a href="#redes" class="hero-nav-pill">Redes sociais</a>
               <a href="#loja" class="hero-nav-pill">Store</a>
             </nav>
 
@@ -1978,11 +2173,12 @@
             </button>
           </div>
 
-          <h1 class="hero-title">Biblioteca de Letras</h1>
+          <h1 class="hero-title">Nosso som. Sua ideia.</h1>
+          <p class="hero-message">Seu conteúdo merece uma identidade própria.</p>
 
           <div class="hero-subtitle-row">
             <p class="hero-subtitle">
-              Letras originais, versos crus e faixas autorais da HYPNOKILLA prontas para ler, filtrar e ouvir.
+              Escute nossos beats, conheça nossas letras e descubra novas ideias para seus conteúdos.
             </p>
             <div id="heroCounterPill" class="hero-counter-pill">
               <span id="heroCounterText">0 letras</span>
@@ -1990,15 +2186,20 @@
           </div>
         </header>
 
-        <section class="youtube-player-section" aria-labelledby="youtubePlayerTitle">
-          <div class="youtube-player-header">
-            <h2 id="youtubePlayerTitle" class="youtube-player-title">Ouça HYPNOKILLA</h2>
-            <a class="youtube-player-link" href="https://www.youtube.com/results?search_query=HYPNOKILLA+music" target="_blank" rel="noopener noreferrer">Abrir no YouTube ↗</a>
+        <section id="beats" class="beats-section" aria-labelledby="beatsSectionTitle">
+          <div class="beats-section-heading">
+            <h2 id="beatsSectionTitle" class="beats-section-title">Beats / Intrumentais / Loopings</h2>
+            
           </div>
-          <iframe class="youtube-player-frame" title="Player de músicas HYPNOKILLA no YouTube" src="https://www.youtube-nocookie.com/embed?listType=search&amp;list=HYPNOKILLA%20music&amp;autoplay=0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <p id="beatsEmptyState" class="beats-empty-state">Ainda não há beats carregados.</p>
+          <div id="beatsLoadedContent" class="beats-loaded-content" hidden>
+            <p class="beats-section-copy">Materiais gratuitos, identificados como FREE, e opções comerciais com arquivos exclusivos, maior qualidade e licenciamento para diferentes projetos.</p>
+            <div id="beatsTrackList" class="beats-track-list" aria-label="Lista de instrumentais"></div>
+            <p class="beats-credit-note">Toque em uma faixa para abrir o player flutuante. Dê uma força ao produtor pelo link de cada beat.</p>
+          </div>
         </section>
 
-        <section id="biblioteca" class="search-section" aria-label="Buscar letras">
+        <section class="search-section" aria-label="Buscar letras">
           <label for="searchInput" class="sr-only">Buscar por título, trecho, estilo ou categoria</label>
           <div class="search-wrapper">
             <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
@@ -2018,10 +2219,15 @@
 
         <div id="activeTagsBar" class="active-tags-bar" aria-live="polite"></div>
 
+        <section id="biblioteca" class="library-intro" aria-labelledby="libraryTitle">
+          
+          
+        </section>
+
         <div id="loadingState" class="state-box" role="status" aria-live="polite">
           <div class="loader-ring" aria-hidden="true"></div>
           <h2 class="state-title">Carregando acervo</h2>
-          <p class="state-desc">Preparando as letras e faixas da HYPNOKILLA...</p>
+          <p class="state-desc">Preparando as letras e faixas...</p>
         </div>
 
         <div id="emptyState" class="state-box" role="status" aria-live="polite">
@@ -2037,106 +2243,267 @@
         </div>
       </main>
 
+     
+
       <section id="projeto" class="project-section" aria-labelledby="projectSectionTitle">
         <div class="project-section-inner">
           <span class="section-kicker">Sobre o projeto</span>
-          <h2 id="projectSectionTitle" class="project-section-title">Um arquivo vivo de ideias, letras e sons.</h2>
-          <p class="project-section-copy">A HYPNOKILLA é um projeto autoral independente que transforma referências, vivências e experimentação em música. Esta biblioteca organiza as letras para que cada faixa possa ser descoberta, lida e acompanhada enquanto o catálogo cresce. A proposta é manter um espaço aberto para testar caminhos, misturar linguagens e construir uma identidade sonora própria, sem limitar a criação a um único gênero.</p>
+          <h2 id="projectSectionTitle" class="project-section-title">MÚSICA É VIDA</h2>
+          <p id="projectCopy" class="project-section-copy is-collapsed">HYPNOKILLA nasceu da vontade de criar sons próprios para nossos conteúdos. O que começou como uma necessidade criativa também revelou novas possibilidades: desenvolver uma identidade musical, explorar diferentes caminhos e construir algo que pudesse gerar oportunidades. A música sempre fez parte dessa história, Mas nossa curiosidade vai além de um estilo ou formato. Queremos conhecer melhor a indústria musical, acompanhar transformações e encontrar maneiras de contribuir. HYPNOKILLA também faz parte de um ecossistema de projetos criativos e digitais. Essa conexão amplia nossas possibilidades de criação, colaboração e desenvolvimento, aproximando música, conteúdo, tecnologia e comunicação. Estamos abertos a novas sonoridades e parcerias com criadores de conteúdo, artistas e profissionais de diferentes áreas, além de projetos que conectem som e imagem.</p>
+          <button id="projectReadMore" class="read-more-mobile" type="button" aria-controls="projectCopy" aria-expanded="false">Ler mais</button>
           <div class="project-values">
-            <article class="project-value"><h3>Criação independente</h3><p>Ideias desenvolvidas com liberdade, da primeira linha até a produção e a identidade visual.</p></article>
-            <article class="project-value"><h3>Mistura de referências</h3><p>O hip hop e os graves encontram ritmos brasileiros, latinos e eletrônicos em novas combinações.</p></article>
-            <article class="project-value"><h3>Catálogo em movimento</h3><p>As letras e informações ficam organizadas em arquivos próprios, prontos para receber novas faixas.</p></article>
+            <article class="project-value"><h3>Independente</h3><p>Liberdade para criar, e desenvolver sua própria identidade , sem  um único gênero ou formato.</p></article>
+            <article class="project-value"><h3>Conexões</h3><p>Buscamos aproximações com artistas, criadores de conteúdo e profissionais interessados em construir algo em conjunto.</p></article>
+            <article class="project-value"><h3>Audiovisual</h3><p>Queremos explorar videoclipes, conceitos visuais, conteúdos e outras possibilidades que ampliem a experiência do público.</p></article>
           </div>
         </div>
       </section>
 
-      <!-- ====================================================================
-           HISTÓRIA DO PROJETO + CRIAÇÃO & VENDA DE LETRAS E BEATS
-           ==================================================================== -->
-      <section id="historia" class="story-section" aria-labelledby="storyHeading">
-        <div class="section-inner">
-          <span class="section-kicker">História &amp; Estúdio Autoral</span>
-          <div class="story-grid">
-            <div>
-              <h2 id="storyHeading" class="story-heading">
-                Da rua para o papel, <span>sem filtro.</span>
-              </h2>
-              <div class="story-paragraphs">
-                <p>
-                  A <strong>HYPNOKILLA</strong> nasceu da necessidade de transformar madrugadas, tensões urbanas, ironia e visão própria em escrita direta. Cada letra funciona como um registro cru de ritmo, imagem e atitude.
-                </p>
-                <p>
-                  Além de publicar o catálogo aberto para leitura e audição, o projeto também atua na <strong>criação e venda de letras originais e beats sob encomenda</strong> para artistas, intérpretes, criadores de conteúdo e campanhas que buscam identidade sonora própria.
-                </p>
-              </div>
-              <div class="story-cta-row">
-                <a href="#contato" class="btn-story-orange">Como encomendar</a>
-                <a href="#loja" class="btn-story-outline">Ver HYPNOKILLA Store</a>
-              </div>
-            </div>
+      
+<section id="referencias" class="music-references-section" aria-labelledby="musicReferencesTitle">
+  <div class="music-references-inner">
+    <h2 id="musicReferencesTitle" class="music-references-title">Criações de diferentes estilos e gerações, valorizando referências musicais e artistas</h2>
 
-            <div class="story-pillars">
-              <div class="pillar-card">
-                <h3 class="pillar-title">01 · Escrita Original</h3>
-                <p class="pillar-text">
-                  Versos construídos com métrica, gancho e personalidade — do boom bap e trap sombrio ao rock alternativo e eletrônico pesado.
-                </p>
-              </div>
-              <div class="pillar-card">
-                <h3 class="pillar-title">02 · Beats &amp; Produção</h3>
-                <p class="pillar-text">
-                  Bases autorais pensadas para encaixar flow, dinâmica e impacto, com opções de uso não-exclusivo ou exclusividade total.
-                </p>
-              </div>
-              <div class="pillar-card">
-                <h3 class="pillar-title">03 · Acervo Vivo</h3>
-                <p class="pillar-text">
-                  Catálogo organizado por categoria para consulta rápida, leitura em tela ampliada e audição direta das faixas disponíveis.
-                </p>
-              </div>
-            </div>
-          </div>
+    <p class="music-references-copy">
+      Nossa curiosidade musical não tem fronteiras. Exploramos diferentes estilos, épocas, gerações e culturas, do hip hop à música clássica, do rock à eletrônica, dos ritmos brasileiros às sonoridades de diferentes partes do mundo. Gostamos de conhecer artistas, descobrir referências e experimentar combinações inesperadas. Tudo pode servir de inspiração para uma nova ideia, um ritmo ou uma criação.
+    </p>
+
+    <div class="music-style-tags" aria-label="Estilos e referências musicais">
+      <span>Hip hop</span>
+      <span>Rap</span>
+      <span>Boom bap</span>
+      <span>Trap</span>
+      <span>Drill</span>
+      <span>Grime</span>
+      <span>Phonk</span>
+      <span>Lo-fi</span>
+      <span>Alternative hip hop</span>
+      <span>Jazz rap</span>
+      <span>Conscious rap</span>
+      <span>Gangsta rap</span>
+      <span>West Coast hip hop</span>
+      <span>East Coast hip hop</span>
+      <span>Southern hip hop</span>
+      <span>Memphis rap</span>
+      <span>UK rap</span>
+      <span> Rap BR</span>
+
+      <span>Eletrônica</span>
+      <span>EDM</span>
+      <span>House</span>
+      <span>Deep house</span>
+      <span>Tech house</span>
+      <span>Progressive house</span>
+      <span>Afro house</span>
+      <span>Techno</span>
+      <span>Minimal techno</span>
+      <span>Melodic techno</span>
+      <span>Trance</span>
+      <span>Progressive trance</span>
+      <span>Hardstyle</span>
+      <span>Hardcore</span>
+      <span>Dubstep</span>
+      <span>Brostep</span>
+      <span>Drum and bass</span>
+      
+      
+      <span>Electro</span>
+      <span>Electro house</span>
+     
+     
+      
+      
+      <span>Bass music</span>
+      <span>Ambient</span>
+      
+      <span>Chillout</span>
+      
+
+      <span>Rock</span>
+      <span>Classic rock</span>
+      <span>Hard rock</span>
+      
+      <span>Punk rock</span>
+      
+      <span>Blues rock</span>
+     
+      <span>Metal</span>
+      <span>Heavy metal</span>
+      
+     
+
+      <span>Pop</span>
+      <span>Indie pop</span>
+      
+      <span>Electropop</span>
+      <span>Dance-pop</span>
+      
+     
+      <span>K-pop</span>
+    
+      <span>Latin pop</span>
+      
+
+      <span>R&amp;B</span>
+      
+      <span>Alternative R&amp;B</span>
+      
+      <span>Soul</span>
+     
+     
+      <span>Funk</span>
+      <span>Disco funk</span>
+      <span>Jazz funk</span>
+      
+      
+      <span>Blues</span>
+     
+
+      <span>Jazz</span>
+     
+
+      <span>Samba</span>
+      <span>Pagode</span>
+      
+      <span>Bossa nova</span>
+      <span>MPB</span>
+    
+      <span>Jovem guarda</span>
+      <span>Funk brasileiro</span>
+      <span>Funk carioca</span>
+      <span>Funk melody</span>
+      <span>Funk consciente</span>
+      <span>Funk paulista</span>
+      <span>Forró</span>
+      <span>Forró pé de serra</span>
+     
+      <span>Baião</span>
+      <span>Xote</span>
+     
+      <span>Frevo</span>
+     
+      <span>Axé</span>
+      <span>Carimbó</span>
+     
+      
+      <span>Seresta</span>
+      <span>Sertanejo</span>
+      <span>Sertanejo raiz</span>
+      <span>Sertanejo universitário</span>
+     
+      <span>Arrocha</span>
+      <span>Piseiro</span>
+      <span>Brega</span>
+      <span>Brega funk</span>
+      <span> Tecnobrega</span>
+      
+      <span>Rock brasileiro</span>
+      <span>Rap brasileiro</span>
+      <span>Indie brasileiro</span>
+
+      <span>Reggaeton</span>
+      <span>Reggae</span>
+      <span>Roots reggae</span>
+      
+      
+      <span>Afrobeats</span>
+      
+      <span>Latin trap</span>
+    
+      <span>Salsa</span>
+      
+      <span>Merengue</span>
+      <span>Cumbia</span>
+      <span>Rumba</span>
+      <span>Bolero</span>
+      <span>Tango</span>
+      <span>Flamenco</span>
+      <span>Mariachi</span>
+    
+      
+      <span>Mambo</span>
+      <span>Cha-cha-cha</span>
+      
+      
+      <span>Calypso</span>
+      
+
+      <span>Country</span>
+    
+      <span>Folk</span>
+     
+      <span>Música clássica</span>
+     
+      <span>Orquestral</span>
+     
+      <span>Trilha sonora</span>
+      <span>Cinematic</span>
+      <span>Acústico</span>
+      <span>Instrumental</span>
+      <span>Experimental</span>
+     
+    </div>
+
+    <a class="btn-story-orange playlist-cta"
+       href="https://www.youtube.com/results?search_query=HYPNOKILLA+music+playlist"
+       target="_blank"
+       rel="noopener noreferrer">
+      Explorar playlists no YouTube ↗
+    </a>
+  </div>
+</section>
+
+ <section class="youtube-player-section" aria-labelledby="youtubePlayerTitle">
+        <div class="youtube-player-header">
+          <h2 id="youtubePlayerTitle" class="youtube-player-title">Ouça HYPNOKILLA</h2>
+          <a class="youtube-player-link" href="https://www.youtube.com/results?search_query=HYPNOKILLA+music" target="_blank" rel="noopener noreferrer">Abrir no YouTube ↗</a>
         </div>
+        <iframe class="youtube-player-frame" title="Player de músicas HYPNOKILLA no YouTube" src="https://www.youtube-nocookie.com/embed?listType=search&amp;list=HYPNOKILLA%20music&amp;autoplay=0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </section>
 
       <section id="redes" class="social-section" aria-labelledby="socialHeading">
         <div class="social-inner">
           <span class="section-kicker">Acompanhe a HYPNOKILLA</span>
           <h2 id="socialHeading" class="social-heading">A música continua nas redes.</h2>
-          <p class="social-intro">Siga o processo, acompanhe os lançamentos e descubra as referências que entram no nosso som.</p>
           <div class="social-cards">
-            <article class="social-card"><div><h3>YouTube</h3><p>Faixas, vídeos e novidades do projeto.</p></div><a href="https://www.youtube.com/results?search_query=HYPNOKILLA" target="_blank" rel="noopener noreferrer">Ver no YouTube ↗</a></article>
-            <article class="social-card"><div><h3>Instagram</h3><p>Bastidores, novidades e contato pelo Direct.</p></div><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Abrir Instagram ↗</a></article>
-            <article class="social-card"><div><h3>TikTok</h3><p>Prévias de sons, ideias e recortes do processo.</p></div><a href="https://www.tiktok.com/search?q=HYPNOKILLA" target="_blank" rel="noopener noreferrer">Buscar HYPNOKILLA ↗</a></article>
-            <article class="social-card social-card--spotify"><div><h3>Spotify</h3><p>As faixas ainda não chegaram ao Spotify porque estamos organizando os passos necessários para distribuir o catálogo. Estamos trabalhando para publicar por lá.</p></div><span class="spotify-soon-tag">Estamos tentando chegar lá</span></article>
+            <a class="social-card" href="https://www.youtube.com/@hypnokilla" target="_blank" rel="noopener noreferrer" aria-label="Abrir o YouTube da HYPNOKILLA">
+              <span class="social-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12z"/></svg></span>
+              <span class="social-card-username">Hypnokilla</span>
+            </a>
+            <a class="social-card" href="https://www.instagram.com/HypnokillaMusic" target="_blank" rel="noopener noreferrer" aria-label="Abrir o Instagram da HYPNOKILLA">
+              <span class="social-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7Zm5 2.3a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Zm0 2.2a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6Zm5.8-3.1a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6Z"/></svg></span>
+              <span class="social-card-username">Hypnokillamusic</span>
+            </a>
+            <a class="social-card" href="https://www.tiktok.com/@HypnokillaMusic" target="_blank" rel="noopener noreferrer" aria-label="Abrir o TikTok da HYPNOKILLA">
+              <span class="social-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.6 6.1a6.1 6.1 0 0 1-3.8-3.8V2h-4.1v13.7a2.7 2.7 0 1 1-2.7-2.7c.5 0 .9.1 1.3.3V9.1a7 7 0 1 0 5.5 6.8V9a10.1 10.1 0 0 0 5.9 1.9V6.8c-.8 0-1.5-.2-2.1-.7Z"/></svg></span>
+              <span class="social-card-username">Hypnokillamusic</span>
+            </a>
+            <a class="social-card" href="https://www.pinterest.com/Hypnokillamusic/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Pinterest da HYPNOKILLA, Hypnokillamusic">
+              <span class="social-card-icon pinterest-icon" aria-hidden="true">P</span>
+              <span class="social-card-username">Hypnokillamusic</span>
+            </a>
+          </div>
+          <div class="social-platform-note">
+            <p>Estamos trabalhando para chegar a todas as plataformas. Enquanto isso, pesquise por “HYPNOKILLA” — geralmente você vai nos encontrar.</p>
           </div>
         </div>
       </section>
 
       <section id="contato" class="contact-section" aria-labelledby="contactHeading">
         <div class="contact-inner">
-          <span class="section-kicker">Encomendas &amp; contato</span>
-          <h2 id="contactHeading" class="contact-heading">Como funciona?</h2>
-          <p class="contact-copy">Conte pelo Instagram Direct o que você procura — letra, beat, arte ou produto da Store — e envie suas referências, prazo e detalhes. A gente conversa sobre a ideia, combina o formato e responde por lá. O Direct é o melhor caminho para falar com a HYPNOKILLA.</p>
+          <span class="section-kicker">Encomendas &amp; Contato</span>
+          <h2 id="contactHeading" class="contact-heading">Vamos tirar boas ideias do papel.</h2>
+          <p class="contact-copy">Estamos abertos a propostas comerciais, parcerias, encomendas e colaborações com artistas, criadores de conteúdo e marcas. Seja para desenvolver um projeto musical, audiovisual ou explorar novas possibilidades, queremos conhecer sua ideia.</p>
+          <p class="contact-copy">Conte um pouco sobre sua proposta, compartilhe referências e vamos conversar.</p>
           <div class="contact-actions">
-            <a class="btn-story-orange" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Chamar no Instagram Direct ↗</a>
-            <a class="btn-story-outline" href="mailto:contatohypnokilla@gmail.com">Enviar e-mail</a>
+            <a class="btn-story-orange" href="https://ig.me/m/HypnokillaMusic" target="_blank" rel="noopener noreferrer" data-open-contact-notice>Chamar no Instagram Direct ↗</a>
+            <a class="btn-story-outline" href="mailto:contatohypnokilla@gmail.com" data-open-contact-notice>Enviar e-mail</a>
           </div>
           <a class="contact-email" href="mailto:contatohypnokilla@gmail.com">contatohypnokilla@gmail.com</a>
         </div>
       </section>
 
-      <section id="referencias" class="music-references-section" aria-labelledby="musicReferencesTitle">
-        <div class="music-references-inner">
-          <span class="section-kicker">Referências &amp; pesquisa sonora</span>
-          <h2 id="musicReferencesTitle" class="music-references-title">A gente escuta de tudo. O grave é o ponto de partida.</h2>
-          <p class="music-references-copy">Nossa base passa pelo hip hop, boom bap e lo-fi, mas também por eletrônica, EDM, bass, phonk, drill e funk. Gostamos de cruzar essas ideias com samples e ritmos de samba, forró, sertanejo e música latina — qualquer som pode virar uma textura ou um caminho novo. Aqui vamos reunir playlists e referências que alimentam as próximas criações.</p>
-          <div class="music-style-tags" aria-label="Estilos e referências">
-            <span>Hip hop</span><span>Boom bap</span><span>Lo-fi</span><span>Eletrônica / EDM</span><span>Bass / Grave</span><span>Phonk</span><span>Drill</span><span>Funk</span><span>Samba</span><span>Forró</span><span>Sertanejo</span><span>Latina</span>
-          </div>
-          <a class="btn-story-orange" href="https://www.youtube.com/results?search_query=HYPNOKILLA+music+playlist" target="_blank" rel="noopener noreferrer">Explorar playlist no YouTube ↗</a>
-        </div>
-      </section>
+      
 
       <!-- ====================================================================
            HYPNOKILLA STORE
@@ -2148,23 +2515,19 @@
             <h2 id="storeHeading" class="store-title">
               Camisetas, cartazes e <span>artes digitais</span>
             </h2>
-            <p class="store-desc">
-              Peças visuais e itens gráficos inspirados no universo da HYPNOKILLA — alto contraste, tipografia pesada e estética de rua.
-            </p>
+            <p class="store-desc">A música e a identidade de um projeto não precisam ficar limitadas ao áudio. Queremos explorar produtos, peças gráficas e criações visuais que levem o universo da HYPNOKILLA para outros formatos.</p>
           </header>
 
           <div class="store-grid">
             <article class="store-item-card">
               <div>
                 <span class="store-item-tag">Apparel</span>
-                <h3 class="store-item-title">Camisetas Heavyweight</h3>
-                <p class="store-item-text">
-                  Malha encorpada em preto e branco com estampas em serigrafia de alto contraste, emblemas da marca e versos selecionados.
-                </p>
+                <h3 class="store-item-title">Camisetas e vestuário</h3>
+                <p class="store-item-text">Peças com identidade visual própria, tipografia marcante e referências do universo musical e criativo da HYPNOKILLA.</p>
               </div>
               <div>
-                <p class="store-item-note">Sob encomenda / Lotes limitados</p>
-                <a href="#contato" class="btn-brutal store-item-btn">Solicitar Camiseta</a>
+                <p class="store-item-note">Projetos e coleções em desenvolvimento</p>
+                <button type="button" class="btn-brutal store-item-btn" data-open-store-notice>Conhecer a Store</button>
               </div>
             </article>
 
@@ -2172,37 +2535,33 @@
               <div>
                 <span class="store-item-tag">Print</span>
                 <h3 class="store-item-title">Cartazes &amp; Pôsteres</h3>
-                <p class="store-item-text">
-                  Impressões em alta resolução com tipografia brutalista e composições inspiradas nas faixas do catálogo.
-                </p>
+                <p class="store-item-text">Composições gráficas inspiradas em músicas, conceitos visuais e referências que fazem parte da identidade do projeto.</p>
               </div>
               <div>
-                <p class="store-item-note">Formatos A3 e A2 · Envio ou digital</p>
-                <a href="#contato" class="btn-brutal store-item-btn">Solicitar Cartaz</a>
+                <p class="store-item-note">Formatos físicos e digitais</p>
+                <button type="button" class="btn-brutal store-item-btn" data-open-store-notice>Conhecer a Store</button>
               </div>
             </article>
 
             <article class="store-item-card">
               <div>
                 <span class="store-item-tag">Digital</span>
-                <h3 class="store-item-title">Artes Digitais &amp; Capas</h3>
-                <p class="store-item-text">
-                  Pacotes gráficos, capas de single, artes para redes e motion/visuais sob medida com a identidade da marca.
-                </p>
+                <h3 class="store-item-title">Artes e criações digitais</h3>
+                <p class="store-item-text">Capas, peças gráficas, conceitos visuais e experimentações digitais que conectam música, imagem e criatividade.</p>
               </div>
               <div>
-                <p class="store-item-note">Entrega em alta resolução</p>
-                <a href="#contato" class="btn-brutal store-item-btn">Solicitar Arte Digital</a>
+                <p class="store-item-note">Novas possibilidades em desenvolvimento</p>
+                <button type="button" class="btn-brutal store-item-btn" data-open-store-notice>Conhecer a Store</button>
               </div>
             </article>
           </div>
 
           <div class="store-cta-box">
             <div>
-              <h3 class="store-cta-title">Quer encomendar letra, beat ou peça exclusiva?</h3>
-              <p class="store-cta-sub">Veja como falar com a gente e enviar sua ideia.</p>
+              <h3 class="store-cta-title">Quer criar algo com a HYPNOKILLA?</h3>
+              <p class="store-cta-sub">Seja uma ideia musical, um conteúdo, uma proposta audiovisual ou uma colaboração, queremos conhecer o que você tem em mente.</p>
             </div>
-            <a href="#contato" class="btn-brutal">Como encomendar</a>
+            <a href="#contato" class="btn-brutal">Fale com a gente</a>
           </div>
         </div>
       </section>
@@ -2219,7 +2578,7 @@
             <div class="footer-links-group">
               <a href="#letras-conteudo">Letras</a>
               <a href="#projeto">O Projeto</a>
-              <a href="#historia">História &amp; Encomendas</a>
+              <a href="#beats">Beats FREE</a>
               <a href="#redes">Redes sociais</a>
               <a href="#contato">Contato</a>
               <a href="#referencias">Referências</a>
@@ -2229,6 +2588,7 @@
               </button>
             </div>
           </div>
+          <p class="footer-brand-tagline"><strong>HYPNOKILLA</strong> · Nosso som. Sua ideia. Música, criatividade e conexões em movimento.</p>
           <p class="footer-disclaimer">
             © <span id="currentYear">2026</span> HYPNOKILLA. Todas as letras, composições, beats e artes exibidas nesta biblioteca pertencem aos seus respectivos autores e criadores. Reprodução ou uso comercial mediante autorização.
           </p>
@@ -2237,11 +2597,28 @@
     </div>
   </div>
 
+  <aside id="beatsFloatingPlayer" class="beats-floating-player" aria-label="Player flutuante de instrumentais" hidden>
+    <div class="beats-player-top">
+      <span class="beats-player-label">Player de beats · FREE</span>
+      <button id="btnCloseBeatsPlayer" class="beats-player-close" type="button" aria-label="Fechar player">×</button>
+    </div>
+    <div class="beats-player-media"><img id="beatsPlayerCover" class="beats-player-cover" alt="" hidden><p id="beatsPlayerTitle" class="beats-player-title">Selecione um instrumental</p></div>
+    <a id="beatsPlayerCredit" class="beats-player-credit" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
+    <div class="beats-player-controls" aria-label="Controles do player">
+      <button id="btnPreviousBeat" type="button" aria-label="Faixa anterior">|◀</button>
+      <button id="btnToggleBeatPlayback" type="button">▶ Tocar</button>
+      <button id="btnNextBeat" type="button" aria-label="Próxima faixa">▶|</button>
+    </div>
+    <p id="beatsPlayerStatus" class="beats-player-status" role="status" aria-live="polite">Escolha um beat para abrir o player.</p>
+    <audio id="beatsAudio" class="beats-audio" preload="none"></audio>
+  </aside>
+
   <!-- ========================================================================
        MODAL 1: LEITURA COMPLETA + PLAYER DE ÁUDIO
        ======================================================================== -->
   <div id="lyricModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-dialog">
+      <img id="modalAlbumCover" class="lyric-modal-cover" alt="" hidden>
       <div class="modal-header">
         <div>
           <div class="modal-header-meta">
@@ -2275,7 +2652,8 @@
       </div>
 
       <div id="modalBodyScroll" class="modal-body-scroll">
-        <div id="modalLyricText" class="lyric-full-text"></div>
+        <div id="modalLyricText" class="lyric-full-text is-collapsed"></div>
+        <button id="lyricReadMore" class="read-more-mobile" type="button" aria-controls="modalLyricText" aria-expanded="false">Ler letra completa</button>
       </div>
 
       <div class="modal-footer-nav">
@@ -2293,17 +2671,43 @@
       <div class="modal-header">
         <div>
           <span class="modal-category-badge" style="margin-bottom:0.35rem;display:inline-block;">HYPNOKILLA</span>
-          <h2 id="supportModalTitle" class="modal-title">Contato HYPNOKILLA</h2>
+          <h2 id="supportModalTitle" class="modal-title">Novidades em breve</h2>
         </div>
         <button id="btnCloseSupportModal" type="button" class="modal-close-btn" aria-label="Fechar janela">✕</button>
       </div>
 
       <div class="modal-body-scroll support-modal-body">
-        <p class="support-intro">Para encomendas, parcerias ou dúvidas, envie uma mensagem pelo Instagram Direct. Também é possível falar com a gente por e-mail.</p>
+        <p class="support-intro">Estamos trabalhando para estruturar esta área de encomendas e colaborações. Em breve teremos novidades por aqui. Enquanto isso, você já pode falar com a HYPNOKILLA pelos canais abaixo.</p>
         <div class="support-links-grid">
-          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="btn-brutal">Instagram Direct ↗</a>
+          <a href="https://ig.me/m/HypnokillaMusic" target="_blank" rel="noopener noreferrer" class="btn-brutal">Instagram Direct ↗</a>
           <a href="mailto:contatohypnokilla@gmail.com" class="btn-brutal">Enviar e-mail</a>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="storeNoticeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="storeNoticeTitle" aria-describedby="storeNoticeText">
+    <div class="modal-dialog modal-dialog--compact">
+      <div class="modal-header">
+        <div>
+          <span class="modal-category-badge" style="margin-bottom:0.35rem;display:inline-block;">HYPNOKILLA STORE</span>
+          <h2 id="storeNoticeTitle" class="modal-title">Novidades em breve</h2>
+        </div>
+        <button id="btnCloseStoreNotice" type="button" class="modal-close-btn" aria-label="Fechar janela">✕</button>
+      </div>
+      <div class="modal-body-scroll support-modal-body">
+        <p id="storeNoticeText" class="support-intro">Ainda estamos trabalhando em algumas ideias para a Store. Em breve vamos apresentar novidades por aqui.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="languagePrompt" class="language-prompt" role="alertdialog" aria-modal="true" aria-labelledby="languagePromptTitle" aria-describedby="languagePromptText" hidden>
+    <div class="language-prompt-card">
+      <h2 id="languagePromptTitle">Idioma do site</h2>
+      <p id="languagePromptText">Seu navegador parece estar em inglês. Deseja visualizar o site em inglês?</p>
+      <div class="language-prompt-actions">
+        <button id="languagePromptAccept" type="button">Sim, mudar idioma</button>
+        <button id="languagePromptKeep" type="button">Manter português</button>
       </div>
     </div>
   </div>
@@ -2328,6 +2732,120 @@
       lastFocusedElement: null
     };
 
+    let beatTracks = [];
+    let activeBeatIndex = -1;
+    let languageStrings = {};
+    let translatedToPortuguese = {};
+    let currentLanguage = "pt-BR";
+    const originalTextNodes = new WeakMap();
+    const originalAttributes = new WeakMap();
+
+    const normalizeTranslationKey = (value) => value.replace(/\s+/g, " ").trim();
+    const localizedText = (portugueseText) => currentLanguage === "pt-BR" ? portugueseText : (languageStrings[currentLanguage]?.[portugueseText] || portugueseText);
+
+    function updateReadMoreButton(button, expanded, kind) {
+      if (!button) return;
+      const key = kind === "project"
+        ? (expanded ? "Ler menos" : "Ler mais")
+        : (expanded ? "Recolher letra" : "Ler letra completa");
+      button.textContent = localizedText(key);
+      button.setAttribute("aria-expanded", String(expanded));
+    }
+
+    function translateSubtree(root = document.body) {
+      const translations = languageStrings[currentLanguage];
+      if (currentLanguage === "pt-BR" || !translations) return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (!originalTextNodes.has(node)) originalTextNodes.set(node, node.nodeValue);
+        const original = originalTextNodes.get(node);
+        const translated = translations[normalizeTranslationKey(original)];
+        if (translated) {
+          const leading = original.match(/^\s*/)?.[0] || "";
+          const trailing = original.match(/\s*$/)?.[0] || "";
+          node.nodeValue = `${leading}${translated}${trailing}`;
+        }
+      }
+
+      const elements = root.nodeType === Node.ELEMENT_NODE ? [root, ...root.querySelectorAll("*")] : [...root.querySelectorAll("*")];
+      for (const element of elements) {
+        for (const attribute of ["placeholder", "aria-label", "title"]) {
+          if (!element.hasAttribute(attribute)) continue;
+          let originals = originalAttributes.get(element);
+          if (!originals) originalAttributes.set(element, originals = {});
+          if (!(attribute in originals)) originals[attribute] = element.getAttribute(attribute);
+          const translated = translations[normalizeTranslationKey(originals[attribute])];
+          if (translated) element.setAttribute(attribute, translated);
+        }
+      }
+    }
+
+    function setLanguage(language, persist = true) {
+      currentLanguage = ["en", "es"].includes(language) ? language : "pt-BR";
+      document.documentElement.lang = currentLanguage;
+      document.title = currentLanguage === "en" ? "HYPNOKILLA — Lyrics Library" : currentLanguage === "es" ? "HYPNOKILLA — Biblioteca de letras" : "HYPNOKILLA — Biblioteca de Letras";
+      if (currentLanguage !== "pt-BR") {
+        translateSubtree();
+      } else {
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+          if (originalTextNodes.has(node)) node.nodeValue = originalTextNodes.get(node);
+        }
+        document.querySelectorAll("[placeholder], [aria-label], [title]").forEach((element) => {
+          const originals = originalAttributes.get(element);
+          if (originals) Object.entries(originals).forEach(([attribute, value]) => element.setAttribute(attribute, value));
+        });
+      }
+      const button = document.getElementById("languageToggle");
+      if (button) {
+        button.textContent = currentLanguage === "pt-BR" ? "EN" : currentLanguage === "en" ? "ES" : "PT-BR";
+        button.setAttribute("aria-label", currentLanguage === "pt-BR" ? "Mudar idioma para inglês" : currentLanguage === "en" ? "Cambiar idioma a español" : "Mudar idioma para português");
+      }
+      updateReadMoreButton(document.getElementById("projectReadMore"), !document.getElementById("projectCopy")?.classList.contains("is-collapsed"), "project");
+      updateReadMoreButton(document.getElementById("lyricReadMore"), !document.getElementById("modalLyricText")?.classList.contains("is-collapsed"), "lyrics");
+      if (persist) localStorage.setItem("hypnokilla-language", currentLanguage);
+    }
+
+    async function initLanguage() {
+      try {
+        const response = await fetch("data/i18n.json");
+        if (response.ok) {
+          languageStrings = await response.json();
+          translatedToPortuguese = Object.fromEntries(Object.entries(languageStrings).filter(([locale]) => locale !== "pt-BR").flatMap(([, dictionary]) => Object.entries(dictionary).map(([pt, translated]) => [normalizeTranslationKey(translated), pt])));
+        }
+      } catch (error) {
+        console.warn("Não foi possível carregar as traduções.", error);
+      }
+      const saved = localStorage.getItem("hypnokilla-language");
+      if (["en", "es", "pt-BR"].includes(saved)) {
+        setLanguage(saved, false);
+      } else {
+        setLanguage("pt-BR", false);
+        const browserLocale = (navigator.languages || [navigator.language || ""]).find((locale) => /^(en|es)(?:-|$)/i.test(locale));
+        if (browserLocale) {
+          const suggestedLanguage = browserLocale.toLowerCase().startsWith("es") ? "es" : "en";
+          const accepted = await askLanguagePreference(suggestedLanguage);
+          setLanguage(accepted ? suggestedLanguage : "pt-BR");
+        } else {
+          localStorage.setItem("hypnokilla-language", "pt-BR");
+        }
+      }
+      new MutationObserver((records) => records.forEach((record) => record.addedNodes.forEach((node) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          if (!originalTextNodes.has(node)) {
+            const currentText = normalizeTranslationKey(node.nodeValue);
+            originalTextNodes.set(node, currentLanguage !== "pt-BR" ? (translatedToPortuguese[currentText] || node.nodeValue) : node.nodeValue);
+          }
+          if (currentLanguage !== "pt-BR") {
+            const translated = languageStrings[currentLanguage]?.[normalizeTranslationKey(node.nodeValue)];
+            if (translated) node.nodeValue = translated;
+          }
+        } else if (node.nodeType === Node.ELEMENT_NODE) translateSubtree(node);
+      }))).observe(document.body, { childList: true, subtree: true });
+    }
+
     // Referências DOM
     const dom = {
       sidebar: document.getElementById("sidebar"),
@@ -2349,6 +2867,19 @@
       emptyState: document.getElementById("emptyState"),
       emptyStateDesc: document.getElementById("emptyStateDesc"),
       btnResetEmpty: document.getElementById("btnResetEmpty"),
+      beatsEmptyState: document.getElementById("beatsEmptyState"),
+      beatsLoadedContent: document.getElementById("beatsLoadedContent"),
+      beatsTrackList: document.getElementById("beatsTrackList"),
+      beatsFloatingPlayer: document.getElementById("beatsFloatingPlayer"),
+      beatsPlayerTitle: document.getElementById("beatsPlayerTitle"),
+      beatsPlayerCover: document.getElementById("beatsPlayerCover"),
+      beatsPlayerCredit: document.getElementById("beatsPlayerCredit"),
+      beatsPlayerStatus: document.getElementById("beatsPlayerStatus"),
+      beatsAudio: document.getElementById("beatsAudio"),
+      btnCloseBeatsPlayer: document.getElementById("btnCloseBeatsPlayer"),
+      btnPreviousBeat: document.getElementById("btnPreviousBeat"),
+      btnToggleBeatPlayback: document.getElementById("btnToggleBeatPlayback"),
+      btnNextBeat: document.getElementById("btnNextBeat"),
 
       // Modais de Letra
       lyricModal: document.getElementById("lyricModal"),
@@ -2356,6 +2887,7 @@
       modalCategory: document.getElementById("modalCategory"),
       modalStyles: document.getElementById("modalStyles"),
       modalTitle: document.getElementById("modalTitle"),
+      modalAlbumCover: document.getElementById("modalAlbumCover"),
       modalPositionBadge: document.getElementById("modalPositionBadge"),
       btnCopyLyric: document.getElementById("btnCopyLyric"),
       btnToggleFontSize: document.getElementById("btnToggleFontSize"),
@@ -2371,6 +2903,8 @@
       // Modais de Apoio / Encomendas
       supportModal: document.getElementById("supportModal"),
       btnCloseSupportModal: document.getElementById("btnCloseSupportModal"),
+      storeNoticeModal: document.getElementById("storeNoticeModal"),
+      btnCloseStoreNotice: document.getElementById("btnCloseStoreNotice"),
       btnOpenSupportSidebar: document.getElementById("btnOpenSupportSidebar"),
       btnOpenSupportHero: document.getElementById("btnOpenSupportHero"),
       btnOpenSupportFooter: document.getElementById("btnOpenSupportFooter"),
@@ -2406,6 +2940,218 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#039;");
+    }
+
+    function safeExternalUrl(value) {
+      try {
+        const raw = String(value || "").trim();
+        if (!raw) return "";
+        const url = new URL(raw, window.location.href);
+        return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+      } catch (_) {
+        return "";
+      }
+    }
+
+    function safeMediaUrl(value) {
+      return safeExternalUrl(value);
+    }
+
+    function shuffleForRefresh(items, storageKey, getId) {
+      if (items.length < 2) return items;
+      const ids = (list) => list.map(getId);
+      let previous = [];
+      try { previous = JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch (_) {}
+      const isSameOrder = (left, right) => left.length === right.length && left.every((id, index) => id === right[index]);
+      let shuffled = [...items];
+      for (let attempt = 0; attempt < 12; attempt += 1) {
+        shuffled = [...items];
+        for (let i = shuffled.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        if (!isSameOrder(ids(shuffled), previous)) break;
+      }
+      if (isSameOrder(ids(shuffled), previous)) shuffled.push(shuffled.shift());
+      try { localStorage.setItem(storageKey, JSON.stringify(ids(shuffled))); } catch (_) {}
+      return shuffled;
+    }
+
+    function setOptionalCover(image, source, alt) {
+      if (!image) return;
+      const url = safeMediaUrl(source);
+      image.hidden = !url;
+      image.removeAttribute("src");
+      if (!url) return;
+      image.alt = alt || "";
+      image.onerror = () => {
+        image.hidden = true;
+        image.removeAttribute("src");
+      };
+      image.src = url;
+    }
+
+    async function isPlayableBeat(track) {
+      if (!track.src) return false;
+      const sourceUrl = new URL(track.src, window.location.href);
+      const extension = sourceUrl.pathname.split(".").pop().toLowerCase();
+      const mimeTypes = {
+        mp3: "audio/mpeg",
+        wav: "audio/wav",
+        ogg: "audio/ogg",
+        oga: "audio/ogg",
+        m4a: "audio/mp4",
+        aac: "audio/aac",
+        flac: "audio/flac",
+        webm: "audio/webm"
+      };
+      const probe = document.createElement("audio");
+      const mimeType = mimeTypes[extension];
+      if (!mimeType || !probe.canPlayType(mimeType)) return false;
+
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 8000);
+      try {
+        const response = await fetch(sourceUrl.href, { method: "HEAD", cache: "no-store", signal: controller.signal });
+        return response.ok;
+      } catch (_) {
+        return false;
+      } finally {
+        window.clearTimeout(timeout);
+      }
+    }
+
+    async function loadBeatCatalog() {
+      try {
+        const response = await fetch("data/musica.json", { cache: "no-store" });
+        if (!response.ok) throw new Error("Catálogo de beats indisponível.");
+        const catalog = await response.json();
+        const entries = Array.isArray(catalog.musicas) ? catalog.musicas : [];
+        const candidates = entries
+          .filter((item) => item && typeof item === "object")
+          .map((item) => ({
+            title: String(item.titulo || item.title || "").trim(),
+            src: safeMediaUrl(item.audio || item.arquivo || item.src),
+            creditName: String(item.produtor || item.creator || "").trim(),
+            creditUrl: safeExternalUrl(item.linkBeat || item.linkProdutor || item.creditUrl),
+            license: String(item.licenca || item.license || "FREE").trim(),
+            cover: safeMediaUrl(item.capa || item.cover || item.imagem)
+          }))
+          .filter((track) => track.title && track.src);
+
+        const playable = await Promise.all(candidates.map(async (track) => (
+          await isPlayableBeat(track) ? track : null
+        )));
+        beatTracks = shuffleForRefresh(playable.filter(Boolean), "hypnokilla-beat-order", (track) => track.src);
+
+        if (!beatTracks.length) {
+          dom.beatsEmptyState.textContent = "Ainda não há beats carregados.";
+          dom.beatsEmptyState.hidden = false;
+          dom.beatsLoadedContent.hidden = true;
+          return;
+        }
+
+        dom.beatsEmptyState.hidden = true;
+        dom.beatsLoadedContent.hidden = false;
+        renderBeatTracks();
+      } catch (_) {
+        beatTracks = [];
+        dom.beatsTrackList.replaceChildren();
+        dom.beatsLoadedContent.hidden = true;
+        dom.beatsEmptyState.textContent = "Ainda não há beats carregados.";
+        dom.beatsEmptyState.hidden = false;
+      }
+    }
+
+    function renderBeatTracks() {
+      dom.beatsTrackList.innerHTML = beatTracks.map((track, index) => {
+        const creditUrl = safeExternalUrl(track.creditUrl);
+        const credit = creditUrl
+          ? `<a href="${escapeHtml(creditUrl)}" target="_blank" rel="noopener noreferrer">Dar moral para ${escapeHtml(track.creditName || "quem criou o beat")} ↗</a>`
+          : "Link do produtor a incluir";
+        return `
+          <article class="beats-track-item${track.cover ? " has-cover" : ""}">
+            ${track.cover ? `<img class="beats-track-cover" src="${escapeHtml(track.cover)}" alt="Capa de ${escapeHtml(track.title)}" onerror="this.closest('.beats-track-item').classList.remove('has-cover');this.hidden=true">` : ""}
+            <button class="beats-track-button" type="button" data-beat-index="${index}" aria-label="Tocar ${escapeHtml(track.title)}">
+              <span class="beats-track-play" aria-hidden="true">▶</span>
+              <span class="beats-track-detail"><span class="beats-track-name">${escapeHtml(track.title)}</span><span class="beats-track-meta">${escapeHtml(track.license)} · Instrumental</span></span>
+            </button>
+            <span class="beats-track-credit">${credit}</span>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function updateBeatPlaybackError() {
+      const track = beatTracks[activeBeatIndex];
+      if (!track) return;
+      dom.btnToggleBeatPlayback.textContent = "▶ Tocar";
+      dom.beatsPlayerStatus.textContent = `Arquivo não encontrado: ${track.src}. Coloque o MP3 nessa pasta para tocar.`;
+    }
+
+    function selectBeat(index, autoplay = true) {
+      if (index < 0 || index >= beatTracks.length) return;
+      const track = beatTracks[index];
+      activeBeatIndex = index;
+      dom.beatsAudio.pause();
+      dom.beatsAudio.src = track.src;
+      dom.beatsAudio.load();
+      dom.beatsFloatingPlayer.hidden = false;
+      dom.beatsPlayerTitle.textContent = track.title;
+      setOptionalCover(dom.beatsPlayerCover, track.cover, `Capa de ${track.title}`);
+      dom.beatsPlayerStatus.textContent = `FREE · ${track.src}`;
+      dom.btnToggleBeatPlayback.textContent = "▶ Tocar";
+
+      const creditUrl = safeExternalUrl(track.creditUrl);
+      if (creditUrl) {
+        dom.beatsPlayerCredit.href = creditUrl;
+        dom.beatsPlayerCredit.textContent = `Dar moral para ${track.creditName || "quem criou o beat"} ↗`;
+        dom.beatsPlayerCredit.hidden = false;
+      } else {
+        dom.beatsPlayerCredit.removeAttribute("href");
+        dom.beatsPlayerCredit.textContent = "";
+        dom.beatsPlayerCredit.hidden = true;
+      }
+
+      if (autoplay) {
+        const attempt = dom.beatsAudio.play();
+        if (attempt && typeof attempt.catch === "function") {
+          attempt.catch(updateBeatPlaybackError);
+        }
+      }
+    }
+
+    function moveBeat(step) {
+      if (!beatTracks.length) return;
+      const wasPlaying = activeBeatIndex >= 0 && !dom.beatsAudio.paused;
+      const nextIndex = activeBeatIndex < 0
+        ? (step > 0 ? 0 : beatTracks.length - 1)
+        : (activeBeatIndex + step + beatTracks.length) % beatTracks.length;
+      selectBeat(nextIndex, wasPlaying);
+    }
+
+    function closeBeatsPlayer() {
+      dom.beatsAudio.pause();
+      dom.beatsAudio.removeAttribute("src");
+      dom.beatsAudio.load();
+      activeBeatIndex = -1;
+      dom.beatsFloatingPlayer.hidden = true;
+    }
+
+    function toggleBeatPlayback() {
+      if (!beatTracks.length) return;
+      if (activeBeatIndex < 0) {
+        selectBeat(0, true);
+        return;
+      }
+      if (dom.beatsAudio.paused) {
+        const attempt = dom.beatsAudio.play();
+        if (attempt && typeof attempt.catch === "function") {
+          attempt.catch(updateBeatPlaybackError);
+        }
+      } else {
+        dom.beatsAudio.pause();
+      }
     }
 
     function getExcerpt(lyrics) {
@@ -2482,12 +3228,13 @@
             category: item.categoria || item.category || "Sem categoria",
             styles: item.estilo || item.styles || [],
             featured: Boolean(item.destaque || item.featured),
+            cover: safeMediaUrl(item.capa || item.cover || item.imagem),
             audioUrl: item.audioUrl || "",
             youtubeUrl: item.links && item.links.youtube ? item.links.youtube : "",
             lyrics: item.letra || item.lyrics || ""
           };
         }));
-        state.lyrics = loaded.filter(Boolean);
+        state.lyrics = shuffleForRefresh(loaded.filter(Boolean), "hypnokilla-lyrics-order", (item) => item.id);
       } catch (error) {
         console.error("Erro ao carregar o catálogo de letras:", error);
         state.lyrics = [];
@@ -2623,7 +3370,8 @@
             data-index="${index}"
             aria-label="Abrir letra ${escapeHtml(item.title)}"
           >
-            <div>
+            <div class="lyric-card-main${item.cover ? " has-cover" : ""}">
+              ${item.cover ? `<img class="lyric-card-cover" src="${escapeHtml(item.cover)}" alt="Capa de ${escapeHtml(item.title)}" onerror="this.closest('.lyric-card-main').classList.remove('has-cover');this.hidden=true">` : ""}
               <div class="card-header">
                 <span class="card-category-badge">${escapeHtml(item.category || "Letra")}</span>
                 <div class="card-badges-right">
@@ -2660,12 +3408,14 @@
     function openSidebar() {
       dom.sidebar.classList.add("is-open");
       dom.sidebarBackdrop.classList.add("is-open");
+      document.body.classList.add("sidebar-mobile-open");
       dom.btnOpenSidebar.setAttribute("aria-expanded", "true");
     }
 
     function closeSidebar() {
       dom.sidebar.classList.remove("is-open");
       dom.sidebarBackdrop.classList.remove("is-open");
+      document.body.classList.remove("sidebar-mobile-open");
       dom.btnOpenSidebar.setAttribute("aria-expanded", "false");
     }
 
@@ -2687,6 +3437,8 @@
       dom.modalTitle.textContent = item.title || "Sem título";
       dom.modalPositionBadge.textContent = `${index + 1} / ${total}`;
       dom.modalLyricText.textContent = item.lyrics || "";
+      dom.modalLyricText.classList.add("is-collapsed");
+      updateReadMoreButton(document.getElementById("lyricReadMore"), false, "lyrics");
       dom.modalLyricText.classList.toggle("is-large", state.largeFont);
       dom.btnToggleFontSize.textContent = state.largeFont ? "Fonte: Grande" : "Fonte: Normal";
       dom.btnCopyLyric.classList.remove("is-copied");
@@ -2694,6 +3446,7 @@
 
       // Player de áudio
       const audioSrc = item.audioUrl && String(item.audioUrl).trim();
+      setOptionalCover(dom.modalAlbumCover, item.cover, `Capa de ${item.title}`);
       dom.audioTrackTitle.textContent = item.title || "Faixa";
       if (audioSrc) {
         dom.lyricAudioElement.src = audioSrc;
@@ -2747,12 +3500,65 @@
       }
     }
 
+    function openStoreNotice() {
+      state.lastFocusedElement = document.activeElement;
+      dom.storeNoticeModal.classList.add("is-open");
+      document.body.classList.add("modal-open");
+      dom.btnCloseStoreNotice.focus();
+    }
+
+    function closeStoreNotice() {
+      dom.storeNoticeModal.classList.remove("is-open");
+      if (!dom.supportModal.classList.contains("is-open") && !dom.lyricModal.classList.contains("is-open")) {
+        document.body.classList.remove("modal-open");
+      }
+      if (state.lastFocusedElement && typeof state.lastFocusedElement.focus === "function") {
+        state.lastFocusedElement.focus();
+      }
+    }
+
     // Eventos
     function bindEvents() {
+      document.getElementById("languageToggle")?.addEventListener("click", () => {
+        setLanguage(currentLanguage === "pt-BR" ? "en" : currentLanguage === "en" ? "es" : "pt-BR");
+      });
+      document.getElementById("projectReadMore")?.addEventListener("click", (event) => {
+        const copy = document.getElementById("projectCopy");
+        const expanded = copy.classList.toggle("is-collapsed") === false;
+        updateReadMoreButton(event.currentTarget, expanded, "project");
+      });
+      document.getElementById("lyricReadMore")?.addEventListener("click", (event) => {
+        const expanded = dom.modalLyricText.classList.toggle("is-collapsed") === false;
+        updateReadMoreButton(event.currentTarget, expanded, "lyrics");
+      });
+      // Player flutuante de instrumentais
+      dom.beatsTrackList.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-beat-index]");
+        if (!button) return;
+        selectBeat(Number(button.dataset.beatIndex), true);
+      });
+      dom.btnPreviousBeat.addEventListener("click", () => moveBeat(-1));
+      dom.btnToggleBeatPlayback.addEventListener("click", toggleBeatPlayback);
+      dom.btnNextBeat.addEventListener("click", () => moveBeat(1));
+      dom.btnCloseBeatsPlayer.addEventListener("click", closeBeatsPlayer);
+      dom.beatsAudio.addEventListener("play", () => {
+        dom.btnToggleBeatPlayback.textContent = "Ⅱ Pausar";
+        dom.beatsPlayerStatus.textContent = "Reproduzindo instrumental FREE.";
+      });
+      dom.beatsAudio.addEventListener("pause", () => {
+        if (activeBeatIndex < 0) return;
+        dom.btnToggleBeatPlayback.textContent = "▶ Tocar";
+        if (!dom.beatsAudio.error) dom.beatsPlayerStatus.textContent = "Pausado.";
+      });
+      dom.beatsAudio.addEventListener("error", updateBeatPlaybackError);
+
       // Sidebar mobile
       dom.btnOpenSidebar.addEventListener("click", openSidebar);
       dom.btnCloseSidebar.addEventListener("click", closeSidebar);
       dom.sidebarBackdrop.addEventListener("click", closeSidebar);
+      dom.sidebar.querySelectorAll(".sidebar-site-nav a").forEach((link) => {
+        link.addEventListener("click", closeSidebar);
+      });
 
       // Categorias
       dom.categoryList.addEventListener("click", (e) => {
@@ -2856,9 +3662,22 @@
       dom.btnOpenSupportSidebar.addEventListener("click", () => openSupportModal());
       dom.btnOpenSupportHero.addEventListener("click", () => openSupportModal());
       dom.btnOpenSupportFooter.addEventListener("click", () => openSupportModal());
+      document.querySelectorAll("[data-open-contact-notice]").forEach((link) => {
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          openSupportModal();
+        });
+      });
+      document.querySelectorAll("[data-open-store-notice]").forEach((button) => {
+        button.addEventListener("click", openStoreNotice);
+      });
       dom.btnCloseSupportModal.addEventListener("click", closeSupportModal);
       dom.supportModal.addEventListener("click", (e) => {
         if (e.target === dom.supportModal) closeSupportModal();
+      });
+      dom.btnCloseStoreNotice.addEventListener("click", closeStoreNotice);
+      dom.storeNoticeModal.addEventListener("click", (e) => {
+        if (e.target === dom.storeNoticeModal) closeStoreNotice();
       });
 
       // Atalhos de teclado globais
@@ -2866,6 +3685,8 @@
         if (e.key === "Escape") {
           if (dom.supportModal.classList.contains("is-open")) {
             closeSupportModal();
+          } else if (dom.storeNoticeModal.classList.contains("is-open")) {
+            closeStoreNotice();
           } else if (dom.lyricModal.classList.contains("is-open")) {
             closeLyricModal();
           } else if (dom.sidebar.classList.contains("is-open")) {
@@ -2888,6 +3709,8 @@
       }
       setupBrandLogo();
       bindEvents();
+      initLanguage();
+      loadBeatCatalog();
       loadLyricsCatalog();
     }
 

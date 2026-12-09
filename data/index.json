@@ -4,6 +4,9 @@
   "letras": [
     {
       "arquivo": "letras/001.json"
+    },
+    {
+      "arquivo": "letras/002.json"
     }
   ]
 }

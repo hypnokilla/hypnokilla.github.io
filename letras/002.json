@@ -1,0 +1,16 @@
+{
+  "id": "letra001",
+  "titulo": "Título da música",
+  "categoria": "Rap",
+  "estilo": [
+    "Hip hop",
+    "Boom bap"
+  ],
+  "destaque": false,
+  "capa": "",
+  "audioUrl": "",
+  "links": {
+    "youtube": ""
+  },
+  "letra": "[Intro]\nEscreva a letra aqui.\n\n[Verso 1]\nSua primeira estrofe...\n\n[Refrão]\nSeu refrão..."
+}
